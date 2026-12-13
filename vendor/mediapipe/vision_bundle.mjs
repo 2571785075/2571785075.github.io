@@ -73,7 +73,9 @@ export class HandLandmarker extends CoreHandLandmarker {
     options = options || {};
     const base = Object.assign({}, options.baseOptions || {});
     const wanted = base.delegate || 'CPU';
-    let forced = null;
+    // 默认就用 CPU：不少安卓机的 GPU 后端会"初始化成功但推理不出结果"，
+    // 表现就是模型都加载了、却始终识别不到手。只有显式配置才允许改回 GPU。
+    let forced = 'CPU';
     try {
       const cfg = await fetch('/hand-tuning.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.json(); });

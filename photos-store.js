@@ -448,7 +448,7 @@
     if (closeIt !== false) closeDialog();
   }
 
-  // 一轮播完：安静收起照片，星尘回圣诞树
+  // 一轮播完：安静收起照片，星尘回圣诞树，随后升起生日 · 圣诞祝福
   function finishPlay() {
     playing = false;
     playList = [];
@@ -457,6 +457,12 @@
     setHint('');
     setBadge('');
     closeDialog();
+    var F = window.__sgFinale;
+    if (!F) return;
+    // 这 1.4 秒里用户又伸手指起播，就不弹祝福层
+    setTimeout(function () {
+      if (!playing && !holdStart && !F.isOpen()) F.show();
+    }, 1400);
   }
 
   function autoTick() {

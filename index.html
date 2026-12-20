@@ -30,6 +30,7 @@
  <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
  <div id="photo-status" class="subtle" role="status">点下面的缩略图先看一张示例照片</div>
 </div>
+<div class="finale-row"><button id="finale-preview" class="quiet" type="button" title="预览照片播完后出现的圣诞祝福">预演结尾祝福</button></div>
 <div class="camera-controls">
  <label><input id="show-camera" type="checkbox" checked> 显示摄像头小窗</label>
  <label for="camera-scale">小窗大小</label>
@@ -70,6 +71,8 @@
 <div id="loading" role="status">正在点亮圣诞树…</div>
 <dialog id="photo-dialog" aria-label="照片查看" aria-describedby="photo-title"><div class="photo-frame"><img id="large-photo" alt="选中的圣诞回忆"><span class="photo-glass" aria-hidden="true"></span><canvas id="christmas-frame-canvas" class="christmas-frame-canvas" aria-hidden="true"></canvas><button id="close-photo" aria-label="关闭照片" title="关闭照片">×</button></div><div class="photo-greeting" aria-hidden="true"><span class="pg-edition">MERRY CHRISTMAS · 2026</span><strong class="pg-title">Merry Christmas,<br>袁阳</strong></div><div class="photo-caption"><span id="photo-title"></span></div><div class="photo-nav"><button id="previous-photo" aria-label="上一张">上一张</button><span id="photo-index"></span><button id="next-photo" aria-label="下一张">下一张</button></div></dialog>
 <script src="/hand-filter.js?v=20261219g"></script>
+<script src="/birthday-finale.js?v=20261220d"></script>
+<script src="/fullscreen-on-gesture.js?v=20261220a"></script>
 <script type="module" src="/app.bundle.js?v=20261219e"></script>
-<script type="module" src="/photos-store.js?v=20261220b"></script>
+<script type="module" src="/photos-store.js?v=20261220c"></script>
 </body></html>
